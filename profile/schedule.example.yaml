@@ -1,0 +1,32 @@
+# Job-Finder 排程設定範例
+# 複製此檔為 profile/schedule.yaml 並依需求修改。
+#
+# 每個 runs 項目對應一位候選人的定期執行設定。
+#
+# schedule 欄位為標準 5 欄 cron 表示式：分 時 日 月 週
+#   "0 8 * * *"   = 每天 08:00
+#   "0 9 * * 1-5" = 週一至週五 09:00
+#   "30 7 * * 1"  = 每週一 07:30
+#   "0 8 1 * *"   = 每月 1 日 08:00
+#
+# timeout_minutes：單次執行的最長等候時間（分鐘）。
+#   超過後排程器會強制終止子程序並寄出錯誤通知信。
+#   預設值：60（一小時）。
+#   建議依爬取頁數調整：頁數少可設 30，全平台多頁可設 90。
+
+runs:
+  - candidate: alice           # 必填：對應 profile/alice/ 資料夾
+    keyword: null              # null = 用 criteria.yaml 的第一個 keyword
+    pages: null                # null = 用 criteria.max_pages_per_platform
+    platforms: null            # null = 全部平台（104、cake、1111、ejob）
+    schedule: "0 8 * * *"      # 每天 08:00
+    timeout_minutes: 60        # 逾時終止（分鐘）
+
+  - candidate: bob
+    keyword: null
+    pages: 2                   # 只爬 2 頁，速度較快
+    platforms:                 # 只爬指定平台
+      - 104
+      - cake
+    schedule: "0 9 * * 1-5"   # 週一至週五 09:00
+    timeout_minutes: 30        # 頁數少，30 分鐘已足夠

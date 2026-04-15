@@ -1,0 +1,71 @@
+# 搜尋條件與媒合偏好
+# 複製此檔為 profile/criteria.yaml 後編輯,criteria.yaml 不會進入 git
+
+# 想搜尋的關鍵字(OR 關係)
+keywords:
+  - 數據分析
+  - Data Engineer
+  - Data Analyst
+  - ML Engineer
+
+# 排除關鍵字(命中就直接過濾)
+exclude_keywords:
+  - 業務
+  - 外派
+  - 派遣
+
+# 薪資(月薪 TWD)
+salary:
+  min: 70000       # 低於此數不考慮
+  preferred: 90000 # 偏好達到此數
+  currency: TWD
+
+# 地點(任一命中即可)
+# 支援縣市 或 縣市+區,例如:
+#   - 台北市          → 台北市所有區皆接受
+#   - 台北市南港區     → 只接受南港區(但若職缺只寫「台北市」不排除,留給 Claude 判斷)
+#   - 遠端            → 遠端職缺
+locations:
+  - 台北市
+  - 新北市
+  - 新竹市
+  - 遠端
+
+# 是否可接受遠端(地點為空白或含遠端關鍵字的職缺也會通過)
+remote_ok: true
+
+# 經驗年數區間(min, max)
+experience_years: [3, 8]
+
+# 避免的產業
+industries_avoid:
+  - 博弈
+  - 直銷
+
+# 要爬哪些平台
+platforms:
+  - "104"          # 104 人力銀行(requests + JSON API)
+  - cake           # Cake / cake.me(requests + BeautifulSoup)
+  - "1111"         # 1111 人力銀行(Playwright)
+  - ejob           # 台灣就業通(Playwright)
+
+# 每平台最多爬幾頁
+max_pages_per_platform: 3
+
+# Stage 1(Haiku)低於此分數就過濾(v0.2 使用)
+stage1_threshold: 50
+
+# Stage 2 最多分析幾筆(null = 全部)
+stage2_top_n: null
+
+# Claude API 並行呼叫數(v0.2 使用)
+concurrent_claude_calls: 10
+
+# 爬蟲 request 間隔(秒)
+request_delay_sec: 3.0
+
+# 收件人信箱(可選)
+# 若填寫，媒合報告與排程錯誤通知將寄給此地址；
+# 若留空(null)，則改用 .env 的 NOTIFY_EMAIL。
+# 發信人永遠使用 .env 的 GMAIL_SENDER。
+notify_email: null   # 例如: alice@example.com
